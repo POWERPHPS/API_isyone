@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# FIX: copiar apenas requirements primeiro (melhor cache de camadas)
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# FIX: copiar apenas o app — scripts e data vêm via volume do host
+COPY app.py .
+
+EXPOSE 8000
+
+# FIX: workers para mínimo de produção
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

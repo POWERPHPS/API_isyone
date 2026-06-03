@@ -1,0 +1,13 @@
+# FIX: excluir pastas que chegam via volume — não devem entrar na imagem
+scripts/
+data/
+*.db
+
+# arquivos desnecessários na imagem
+.env
+.git
+__pycache__
+*.pyc
+*.pyo
+README*
+docker-compose.yml

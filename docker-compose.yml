@@ -1,0 +1,22 @@
+services:
+  isyshell-api:
+    build: .
+    container_name: isyshell-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # FIX: Garante que os caminhos locais sejam resolvidos de forma absoluta pelo Docker Desktop
+      - ${PWD:-.}/scripts:/app/scripts:ro  # ':ro' ativa modo Read-Only por segurança (Edital)
+      - ${PWD:-.}/data:/app/data
+    environment:
+      - ISY_TOKEN=${ISY_TOKEN:-544c5787-613a-4ac2-8e61-9e6486f8d74a}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000}
+    restart: unless-stopped
+    
+    # FIX: Healthcheck simplificado e mais leve usando curl que instalamos no Dockerfile
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
